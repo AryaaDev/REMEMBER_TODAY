@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Remember Day I love youuu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background:
+  radial-gradient(circle at top, #ffe6f0, transparent 60%),
+  linear-gradient(135deg, #ffb3c6, #ff8fab, #ff5d8f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(16px);
+  border-radius: 28px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow:
+    0 15px 30px rgba(255,105,180,0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.3);
+}
+
+/* ===== TITLE ===== */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: #ff4f9a;
+  text-shadow: 0 2px 6px rgba(255,105,180,0.6);
+}
+
+/* ===== DATE ===== */
+.date {
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  color: hsl(328, 100%, 61%);
+  opacity: 0.95;
+}
+
+/* ===== SLIDER ===== */
+.slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 25px rgba(255,105,180,0.35);
+}
+
+.slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+
+.slider img {
+  min-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+/* ===== SLIDER BUTTON ===== */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,182,193,0.75);
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(255,105,180,0.5);
+}
+
+.slider-btn:hover {
+  background: #ff69b4;
+} 
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* ===== MESSAGE ===== */
+.message {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+
+/* ===== BUTTON ===== */
+button {
+  background:  hsl(328, 100%, 61%);
+  border: none;
+  color: #fff;
+  padding: 0.75rem 1.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-top: 1rem;
+  font-weight: 500;
+  box-shadow: 0 8px 18px rgba(255,105,180,0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(255,105,180,0.6);
+}
+
+/* ===== HEART ===== */
+.heart {
+  position: fixed;
+  bottom: -10vh;
+  animation: floatHeart 7s ease-in infinite;
+  background: linear-gradient(135deg, #ff2e63, #ff6f91);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 8px rgba(255, 80, 120, 0.8);
+  pointer-events: none;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50vh) scale(1.1);
+  }
+  100% {
+    transform: translateY(-110vh) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: sparkle 1.8s linear forwards;
+  box-shadow: 0 0 8px #fff;
+}
+
+@keyframes sparkle {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px) scale(0);
+    opacity: 0;
+  }
+}
+
+.message::after {
+  content: '|';
+  margin-left: 4px;
+  animation: blink 3s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>Ines Cintya💕</h1>
+  <div class="date" id="date"></div>
+
+  <div class="slider">
+    <div class="slider-track">
+      <img src="WA1.jpeg">
+      <img src="WA2.png">
+      <img src="WA3.jpeg">
+      <img src="WA4.jpeg">
+    </div>
+    <button class="slider-btn prev">❮</button>
+    <button class="slider-btn next">❯</button>
+  </div>
+
+<div class="message" id="typingText"
+data-text="Hari ini, aku cuma ingin berhenti sejenak untuk bilang terima kasih. Terima kasih karena sudah menjadi alasan di balik setiap senyum yang terukir di wajahku. Di dunia yang terkadang melelahkan, kamu adalah satu-satunya rumah paling nyaman yang pernah aku miliki untuk pulang.">
+</div>
+
+  <button id="playMusic">Klik sini ya cantikk:)</button>
+
+  <audio id="music" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+/* DATE */
+document.getElementById('date').textContent =
+  new Date().toLocaleDateString('id-ID', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+/* MUSIC */
+const btn = document.getElementById('playMusic');
+const music = document.getElementById('music');
+
+btn.onclick = async () => {
+  if (music.paused) {
+    await music.play();
+    btn.textContent = 'Matikan Musik 🔇';
+  } else {
+    music.pause();
+    btn.textContent = 'Putar Musik 🎶';
+  }
+};
+
+/* SLIDER 360 DEGREE */
+const slider = document.querySelector('.slider');
+const track = document.querySelector('.slider-track');
+let slides = document.querySelectorAll('.slider img');
+const nextBtn = document.querySelector('.next');
+const prevBtn = document.querySelector('.prev');
+
+/* CLONE FIRST SLIDE */
+const firstClone = slides[0].cloneNode(true);
+track.appendChild(firstClone);
+
+/* UPDATE SLIDES */
+slides = document.querySelectorAll('.slider img');
+
+let index = 0;
+let width = slider.clientWidth;
+let isSliding = false;
+
+function updateSlide(animate = true) {
+  if (isSliding) return;
+  isSliding = true;
+
+  track.style.transition = animate
+    ? 'transform 0.6s cubic-bezier(0.4,0,0.2,1)'
+    : 'none';
+
+  track.style.transform = `translateX(-${index * width}px)`;
+
+  setTimeout(() => isSliding = false, 650);
+}
+
+function nextSlide() {
+  index++;
+  updateSlide();
+
+  if (index === slides.length - 1) {
+    setTimeout(() => {
+      index = 0;
+      updateSlide(false);
+    }, 650);
+  }
+}
+
+function prevSlide() {
+  if (index === 0) {
+    index = slides.length - 2;
+    updateSlide(false);
+  } else {
+    index--;
+    updateSlide();
+  }
+}
+
+nextBtn.onclick = nextSlide;
+prevBtn.onclick = prevSlide;
+
+/* AUTO SLIDE */
+let autoSlide = setInterval(nextSlide, 3500);
+
+window.addEventListener('resize', () => {
+  width = slider.clientWidth;
+  updateSlide(false);
+});
+
+/* HEART EFFECT */
+setInterval(() => {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  const hearts = ['❤','💖','💕','💗','💘'];
+  h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (12 + Math.random() * 22) + 'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 500);
+
+/* TYPING EFFECT */
+const textEl = document.getElementById('typingText');
+const text = textEl.getAttribute('data-text');
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    textEl.textContent += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 100);
+  }
+}
+typeEffect();
+</script>
+</body>
+</html>
